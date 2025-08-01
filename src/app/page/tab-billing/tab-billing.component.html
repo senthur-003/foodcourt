@@ -1,0 +1,362 @@
+<div #topscrollableContent></div>
+
+<div *ngIf="showScrollToBottom && !isPrint">
+    <button class="btn btn-primary me-3" (click)="scrollToBottom('scrollableContent')"
+        style="position: fixed; bottom: 4px; right: -14px; z-index: 1000;"><i class="fa fa-angle-down"></i></button>
+</div>
+
+<div *ngIf="!showScrollToBottom && !isPrint">
+    <button class="btn btn-primary me-3" (click)="scrollToTop('topscrollableContent')"
+        style="position: fixed; bottom: 4px; right: -14px; z-index: 1000;"><i class="fa fa-angle-up"></i></button>
+</div>
+
+
+<div class="container-fluid sticky" *ngIf="!isPrint">
+    <div class="row " style="background-color: #ff9600;">
+        <div class="topcontent col-1"><img src="images/invoice.png" alt="invoice"
+                style="min-width: 10px;margin-left: -13px;" (click)="openModal('invoice')"></div>
+        <div class="topcontent col-10">
+            <h4 class="text-center">Food Court Billing</h4>
+        </div>
+        <div class="topcontent col-1 d-flex flex-row justify-content-md-end">
+            <img src="images/denomination.png" alt="logout" class="denoImg" (click)="denomination()">
+            <img src="images/logout.png" alt="logout" (click)="openModal('logout')">
+        </div>
+
+    </div>
+    <div class="row itemQty">
+        <p style="margin-top: 12px;">
+            <span style="float: left;">Items - {{billingItems.length}} </span><span style="float: right;">Amount - ₹
+                {{totalAmount|
+                number : '1.2-2' }}</span>
+        </p>
+    </div>
+</div>
+
+<div class="dataEntryBox" *ngIf="!isPrint">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="FormBox py-3 px-1 border d-flex flex-row  flex-wrap">
+                    <button class="menuButton " (click)="getProdItems(item.productGroupCode)"  *ngFor="let item of productItems">{{item.productGroupName}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="data-Grid-Box" *ngIf="!isPrint && this.OrderItems.length>0">
+    <div class="container ">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="FormBox py-2 px-2 border d-flex flex-row  flex-wrap">
+                        <button class="itemButton mt-2 mb-2" *ngFor="let item of OrderItems" (click)="seletedItem(item)">{{item.productName}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="data-Grid-Box " *ngIf="!isPrint">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="grid-Table border-bottom-0 border">
+                    <div class="card border-0">
+                        <div class="card-body" *ngIf="billingItems.length>0">
+                            <table class="tablen scroll responsive " style="text-align: center;">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Product Name</th>
+                                        <th>Rate</th>
+                                        <th>Qty</th>
+                                        <th>Amount</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="itemList">
+                                    <tr *ngFor="let item of billingItems;let i=index">
+                                        <td data-label="S.No">{{i+1}}</td>
+                                        <td data-label="Product Name">{{item.name}}</td>
+                                        <td data-label="Rate">₹ {{item.rate| number : '1.2-2' }}</td>
+                                        <td *ngIf="!item.isEdit " data-label="Qty">{{item.quantity}}</td>
+                                        <td *ngIf="item.isEdit " data-label="Qty"
+                                            class="d-flex justify-content-between gap-2 ">
+                                            <input type="text" id="newquantity" class="inputWidth"
+                                                aria-describedby="newquantity" [(ngModel)]="newQuantity"
+                                                inputmode="numeric" (input)="onInputChange($event)" />
+                                        </td>
+                                        <td data-label="Amount">₹ {{item.total| number : '1.2-2' }}</td>
+                                        <td class="d-flex justify-content-end gap-2">
+                                            <span (click)="editProduct(item.quantity,item.id)" *ngIf="!item.isEdit"><i
+                                                    class="fa fa-edit text-success action"></i></span>
+                                            <span (click)="modifyItems(item.id)" *ngIf="item.isEdit"><i
+                                                    class="fa fa-check text-success action"></i></span>
+                                            <span (click)="deleteBillItem(item.id, item.quantity)"><i
+                                                    class="fa fa-trash text-danger action"></i></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="WholeSumBox" *ngIf="!isPrint">
+    <div class="container">
+        <div class="card rounded-0 border-top-0 sumbox">
+            <div class="card-body">
+                <div class="GroupSumBox">
+                    <div class="row">
+                        <div class="col-lg-4 pb-3">
+                            <div class="leftSumBox">
+                                <div class="row">
+                                    <div class="col-lg-6 col-6">
+                                        <label for="ReceivedAmount" class="form-label custom-Text">Received
+                                            Amount</label>
+                                        <input type="number" class="form-control custom-input1" id="ReceivedAmount"
+                                            name="ReceivedAmount" autocomplete="off" [(ngModel)]="recivedAmount"
+                                            (ngModelChange)="balanceCalc()" [readOnly]="totalAmount==0"
+                                            style="text-align: end;" (input)="onInputChange($event)">
+                                    </div>
+                                    <div class="col-lg-6 col-6">
+                                        <label for="BalanceAmount" class="form-label custom-Text">Balance Amount</label>
+                                        <input type="text" class="form-control custom-input1" id="BalanceAmount"
+                                            name="BalanceAmount" disable readonly [(ngModel)]="balanceAmount"
+                                            style="text-align: end;">
+                                    </div>
+                                    <div class="col-lg-6 col-6">
+                                        <label for="CardNo" class="form-label custom-Text">Card No</label>
+                                        <input type="number" class="form-control custom-input1" id="CardNo"
+                                            name="CardNo" autocomplete="off" disabled>
+                                    </div>
+                                    <div class="col-lg-6 col-6">
+                                        <label for="CardAmount" class="form-label custom-Text">Card Amount</label>
+                                        <input type="number" class="form-control custom-input1" id="CardAmount"
+                                            name="CardAmount" autocomplete="off" disabled style="text-align: end;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 mt-3">
+                            <div class="d-flex justify-content-end gap-2">
+                                <button class="btn btn-primary" (click)="saveBill()"
+                                    [disabled]="recivedAmount == null || recivedAmount < totalAmount">Save</button>
+                                <button class="btn btn-danger" (click)="pageClear()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div #scrollableContent> </div>
+
+<!-- imin printer content starts here -->
+<div id="printContent" style="background-color: #fff;padding-right: 5px;padding-left: 5px;"
+    *ngIf="isPrint && type=='bill'">
+
+    <div style=" margin-top: 10px;font-size: 28px;" *ngFor="let item of finalBillData.billdetails">
+
+        <table
+            style="border: 1px solid black; text-align: center; margin-left: auto; margin-right: auto; font-weight: 700; font-size: 26px;">
+            <colgroup>
+                <col style="width: 30%;">
+                <col style="width: 20%;">
+                <col style="width: 30%;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td style="font-size: 26px;" colspan="3">
+                        <h4 style="text-align: center; font-weight: 500; margin-top: 15px;">Token</h4>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-size: 60px;" colspan="3">
+                        <h4 style="text-align: center;background: #c2c0c0; font-weight: 500;">{{item.shopname}}</h4>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 50%;font-family:sans-serif;">BillNo : {{finalBillData.billno}}</td>
+                    <td style="font-size: 20px;font-family:sans-serif;" colspan="2">
+                        {{(finalBillData.billdate).replace('T','--').substring(0, 17)}}</td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Product</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Qty</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Amount</th>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;font-size: 20px;">{{
+                        item.productname.length > 10 ?
+                        item.productname.substring(0, 10) + '...' : item.productname }}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;font-size: 20px;">{{item.qty}}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;font-size: 20px;">{{item .amount | number
+                        : '1.2-2'}}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div
+            style="display: flex;flex-direction: row; justify-content:center;border-top: 1px double #000; border-bottom : 1px double #000; margin-top: 10px;text-align: center; margin-bottom: 10px;">
+            <p style="margin: 10px;font-size: 26px;font-weight: 500;">Thank you visit again</p>
+        </div>
+        <br>
+    </div>
+    <br>
+    <div style="text-align: center;margin-bottom: 50px;">
+        <hr>
+    </div>
+    <div style="text-align: center;margin-top: 50px;">
+
+    </div>
+</div>
+
+
+<div id="printContent" style="background-color: #fff;padding-right: 5px;padding-left: 5px;"
+    *ngIf="isPrint && type=='invoice'">
+    <div style="text-align: center; padding-top: 20px;">
+        <img src="images/peacock-01.png" style="max-height: 65px; ">
+    </div>
+    <h4 style="text-align: center;">The Chennai Silks</h4>
+    <h5 id="invoiceLabel" style="text-align: center;">Invoice Print</h5>
+
+    <div class="d-flex flex-row justify-content-between">
+        <h4 style="text-align: center;font-size: 22px;">BillNo : {{finalBillData.billno}}</h4>
+        <h4 style="text-align: center;font-size: 22px;">{{(finalBillData.billdate).replace('T','--').substring(0, 17)}}
+        </h4>
+    </div>
+
+    <div *ngFor="let item of finalBillData.billdetails" class="mb-1">
+        <table
+            style="border: 1px solid black; text-align: center; margin-left: auto; margin-right: auto; font-weight: 500; font-size: 26px;min-width: 360px;">
+            <colgroup>
+                <col style="width: 55%;">
+                <col style="width: 15%;">
+                <col style="width: 30%;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">{{item.shopname}}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">Items:{{item.items.length}}</td>
+                </tr>
+                <tr style="background-color: #d3d1cd">
+                    <th style="border: 1px solid black; font-family:sans-serif;">Particulars</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Qty</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Amt</th>
+                </tr>
+                <tr *ngFor="let prodItem of item.items">
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{ prodItem.productname.length > 11 ?
+                        prodItem.productname.substring(0, 10) + '...' : prodItem.productname }}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{prodItem.qty}}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{prodItem .amount| number : '1.2-2'}}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">Tax</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{item.taxamount| number : '1.2-2'}}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">RoundOff</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">0.00</td>
+                </tr>
+                <tr style="background-color: #d3d1cd">
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">BillAmount</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{item.amount| number : '1.2-2'}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <br>
+
+    </div>
+    <div class="d-flex flex-row justify-content-between mt-2 mb-2">
+        <h4 style="text-align: center;font-size: 20px; font-weight: 500;">Total Qty : {{finalBillData.qty}}</h4>
+        <h4 style="text-align: center;font-size: 20px;font-weight: 500;">Grand Total : {{finalBillData.amount| number :
+            '1.2-2'}}</h4>
+    </div>
+    <div
+        style="display: flex;flex-direction: row; justify-content:center;border-top: 1px double #000; border-bottom : 1px double #000;text-align: center; margin-bottom: 90px;">
+        <p style="margin: 10px;font-size: 18px;font-weight: 500;">Thank you visit again</p>
+    </div>
+    <div style="text-align: center;margin-bottom: 50px;">
+        <hr>
+    </div>
+
+
+    <div style="text-align: center;margin-top: 50px;">
+
+    </div>
+</div>
+
+<!-- modal starts here -->
+
+<div class="modal fade" [ngClass]="{'show d-block': isLogoutModalVisible, 'd-none': !isLogoutModalVisible}"
+    id="myLogoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Logout</h5>
+
+            </div>
+            <div class="modal-body">
+                <p>Are you sure want to exit?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="logout()">Yes</button>
+                <button type="button" class="btn btn-secondary" (click)="closeModal('logout')">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" [ngClass]="{'show d-block': isInvoiceModalVisible, 'd-none': !isInvoiceModalVisible}"
+    id="myInvoiceModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+    data-bs-backdrop="true" data-bs-keyboard="true" style="background-color: rgba(0, 0, 0, 0.39);">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" data-bs-backdrop="false">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Invoice Print</h5>
+            </div>
+            <div class="modal-body">
+                <p>Enter the bill no you want to print Invoice Bill</p>
+                <input type="number" class="form-control custom-input" id="product" name="product" autocomplete="off"
+                    (keyup)="searchItems()" [(ngModel)]="invoiceBillNo" (input)="onInputChange($event)">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="printInvoice()">Print</button>
+                <button type="button" class="btn btn-secondary" (click)="closeModal('invoice')">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" [ngClass]="{'show d-block': isItemModalVisible, 'd-none': !isItemModalVisible}"
+    id="itemMenuModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+    data-bs-backdrop="true" data-bs-keyboard="true" style="background-color: rgba(0, 0, 0, 0.39);">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" data-bs-backdrop="false">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Invoice Print</h5>
+            </div>
+            <div class="modal-body d-flex flex-row justify-content-between">
+                <div  *ngFor="let item of menuItems">
+                    <button type="button" class="btn btn-primary" (click)="setSelectItem(item)">{{item}}</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+               
+                <button type="button" class="btn btn-secondary" (click)="closeModal('itemMenu')">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

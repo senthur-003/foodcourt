@@ -1,0 +1,117 @@
+<input type="button" id="PrintEvent" value="Print" (click)="billPrint()" />
+
+<div id="PrintContent">
+    <!-- <div class="print">
+        <div *ngFor="let item of billData.billdetails;let i = index;">
+            <div style="text-align: center;margin-top: 25px;">
+                <h6>Token</h6>
+                <h6> {{item.shopname}}</h6>
+            </div>
+            <div class="d-flex flex-row justify-content-around" style="font-size: 14px;">
+                        <span>Token No : {{this.billData.billno}}</span>
+                        <span>Date : {{this.billData.billdate}}</span>
+                        <span>Time : {{this.billData.billtime}}</span>
+            </div>
+            <div class=" d-flex flex-row justify-content-center" >
+                <table  style="text-align: center; width: 80%;">
+                    <thead>
+                        <tr>
+                            <th width="40%"  style="border: 2px,solid,#000000;" >Particulars</th>
+                            <th width="30%"  style="border: 2px,solid,#000000;">Qty</th>
+                            <th width="30%"  style="border: 2px,solid,#000000;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody class=" print ">
+                        <tr >
+                            <td width="40%" style="border: 2px,solid,#000000;">{{this.billData.billdetails[i].productname}}</td>
+                            <td width="30%" style="border: 2px,solid,#000000;">{{this.billData.billdetails[i].qty}}</td>
+                            <td width="30%" style="border: 2px,solid,#000000;">{{this.billData.billdetails[i].amount}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="font-size:18px;padding-top:20px;width: 100%;text-align: center;">
+                Thank you visit again !
+            </div>
+            <hr>
+        </div>
+    </div> -->
+    <div class="print" style="padding-left: 10px;padding-right: 10px;">
+        <!-- <div style="padding-top:10px;width: 100%;text-align: center; ">
+            <img src="images/peacock-01.png" style="max-width: 55px;max-height: 50px;">
+        </div> -->
+
+        <div style="text-align:center;font-size: 20px; margin-top:20px;">{{billData.billdetails[0].shopname}}</div>
+        <div style="text-align:center;font-size: 14px; ">TNAGAR</div>
+        <div style="text-align:center;font-size: 14px; ">GST No.：20-0501519-R</div>
+        <div style="text-align:center;font-size: 14px; ">Take Away</div>
+        <div style="padding-top:10px;width: 100%;border-bottom: 1px dotted #333333;height: 5px!important;"></div>
+
+        <div style="font-size: 14px;text-align:center;width: 100%;">
+            Order:#698727
+        </div>
+        <div style="font-size: 14px;text-align:left; margin-top:10px;width: 100%;">
+            RECEIPT: {{this.billData.billno}}
+        </div>
+
+        <div style="text-align:left; width: 100%;">
+            <span style="font-size:10px!important;width: 50%;">Date: {{this.billData.billdate}}</span> <span
+                style="font-size:10px !important;float: right; text-align: right;width: 50%;">Time:
+                {{this.billData.billtime}}</span>
+        </div>
+
+        <div style="position: relative; width: 100%;overflow: auto;">
+            <span style="font-size: 14px;float: left; width: 50%;">Dish(es)</span> <span
+                style="font-size: 14px;position: absolute; right: 30%;width: 20px!important;text-align: center;">Qty</span>
+            <span style="font-size: 14px;float: right;text-align: right; width: 50%;">Amount</span>
+        </div>
+        <div style="width: 100%;border-bottom: 1px dotted #333333;height: 5px!important;"></div>
+
+        <div class="print">
+            <div *ngFor="let item of billData.billdetails;let i = index;">
+                <div style="font-size: 14px;position: relative; padding-top:5px;width: 100%;overflow: auto;">
+                    <span style="font-size: 14px;float: left; width: 50%;">
+                        {{this.billData.billdetails[i].productname}}</span> <span
+                        style="font-size: 14px;position: absolute; right: 30%;width: 20px!important;text-align: center;">{{this.billData.billdetails[i].qty}}</span>
+                    <span style="font-size: 14px;float: right;text-align: right; width: 50%;">
+                        {{this.billData.billdetails[i].amount}}</span>
+                </div>
+
+            </div>
+        </div>
+        <div style="padding-top:10px;width: 100%;border-bottom: 1px dotted #333333;height: 5px!important;"></div>
+
+        <div style="padding-top:10px;width: 100%;">
+            <span style="font-size:12px!important;width: 60%;">Sub-total</span> <span
+                style="font-size:12px !important;float: right; text-align: right;width: 40%;">₹{{this.billData.totAmt-this.billData.totGst}}</span>
+        </div>
+
+        <div style="padding-top:5px;width: 100%;">
+            <span style="font-size:12px!important;width: 50%;">Gst </span> <span
+                style="font-size:12px !important;float: right; text-align: right;width: 50%;">₹{{this.billData.totGst}}</span>
+        </div>
+
+        <div style="padding-top:10px;width: 100%;border-bottom: 1px dotted #333333;height: 5px!important;"></div>
+        <div style="padding-top:10px;width: 100%;">
+            <span style="font-size:14px!important;width: 50%;">Grand total </span> <span
+                style="font-size:14px !important;float: right; text-align: right;width: 50%;">₹{{this.billData.totAmt}}</span>
+        </div>
+        <!-- <div style="font-size:10px;padding-top:10px;width: 100%;">
+            <span style="font-size:10px!important;width: 50%;">Card (UnlonPay)</span> <span
+                style="font-size:10px !important;float: right; text-align: right;width: 50%;">S$77.90</span>
+        </div> -->
+        <div style="font-size:10px;width: 100%;text-align: center;">
+            No cancellation on orders
+        </div>
+        <div style="font-size:10px;width: 100%;text-align: center;">
+            Hope your Enjoyed the food..
+        </div>
+        <div style="font-size:10px;padding-top:20px;width: 100%;text-align: center;">
+            Thank you visit again !
+        </div>
+
+        <!-- <div style="font-size:10px;padding-top:10px;width: 100%;text-align: center;padding-bottom: 50px;">
+            Please scan the OR code and fill-in our feedback form
+        </div> -->
+    </div>
+</div>

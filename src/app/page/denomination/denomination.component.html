@@ -1,0 +1,257 @@
+<div #topscrollableContent></div>
+
+
+
+
+
+<div class="container-fluid sticky">
+    <div class="row " style="background-color: #1d508f;">
+        <div class="topcontent1 col-1" ><img src="images/back.png" alt="logout" (click)="billingPage()"></div>
+        <div class="topcontent1 col-10">
+            <h4 class="text-center">Cash Denomination</h4>
+        </div>
+        <div class="topcontent1 col-1"><img src="images/logout.png" alt="logout" (click)="openModal()"></div>
+    </div>
+    <!-- <div class="row" style=" background-color: #e6caa3;">
+        <p style="margin-top: 5px;">
+        <span style="float: left;">Items -0 </span><span
+            style="float: right;">Amount - ₹ 0.00</span>
+    </p>
+    </div> -->
+</div>
+
+<div class="dataEntryBoxCash">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="FormBox py-3 px-3 border">
+                    <form [formGroup]="denominationForm" class="row needs-validation">
+                        <div class="  col-12 mt-2">
+                            <div class="d-flex flex-row justify-content-evenly" style="background-color: #6a84a3ad;">
+                                <p for="fiveH" class="form-label custom-lable mt-2 me-2 col-2 fw-bolder">Notes</p>
+                                <p class="form-label custom-lable mt-2 me-2 col-2" style="text-align: center;"></p>
+                               
+                                <p class="form-label custom-lable mt-2 me-2 col-2 fw-bolder" >Nos</p>
+                                <p class="form-label custom-lable mt-2 me-2 col-2" style="text-align: center;"></p>
+                               
+                                <p class="form-label custom-lable mt-2 me-2 col-2 fw-bolder" > Amount</p>
+                                
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row justify-content-evenly">
+                                <p for="fiveH" class="form-label custom-lable mt-2 me-2 col-2">500</p>
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;">X</p>
+                                <input type="number" class="form-control custom-input" id="fiveH" name="fiveH"
+                                    formControlName="fiveH" autocomplete="off" style="text-align: end;"
+                                    (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'fiveH','fiveHamt')">
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;"> =</p>
+                                <input type="number" class="form-control custom-input ms-2" id="fiveHamt"
+                                    name="fiveHamt" autocomplete="off" readonly style="text-align: end;"
+                                    (input)="onInputChange($event)" formControlName="fiveHamt">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="twoH" class="form-label custom-lable  mt-2  me-2 col-2">200</label>
+                                <p class="form-label custom-lable mt-2  me-2 col-1" style="text-align: center;">X</p>
+
+                                <input type="number" class="form-control custom-input " id="twoH" name="twoH"
+                                    formControlName="twoH" style="text-align: end;" (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'twoH','twoHamt')">
+                                <p class="form-label custom-lable mt-2  me-2 col-1" style="text-align: center;"> =</p>
+
+                                <input type="number" class="form-control custom-input ms-2" id="twoHamt" name="twoHamt"
+                                    readonly style="text-align: end;" (input)="onInputChange($event)"
+                                    formControlName="twoHamt">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="oneH" class="form-label custom-lable mt-2 me-2 col-2">100</label>
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;">X</p>
+
+                                <input type="number" class="form-control custom-input" id="oneH" name="oneH"
+                                    formControlName="oneH" autocomplete="off" style="text-align: end;"
+                                    (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'oneH','oneHamt')">
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;"> =</p>
+
+                                <input type="number" class="form-control custom-input ms-2" id="oneHamt" name="oneHamt"
+                                    formControlName="oneHamt" autocomplete="off" readonly style="text-align: end;"
+                                    (input)="onInputChange($event)">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="fifty" class="form-label custom-lable mt-2 me-2 col-2">50</label>
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;">X</p>
+
+                                <input type="number" class="form-control custom-input" id="fifty" name="fifty"
+                                    formControlName="fifty" autocomplete="off" style="text-align: end;"
+                                    (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'fifty','fiftyamt')">
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;"> =</p>
+
+                                <input type="number" class="form-control custom-input ms-2" id="fiftyamt"
+                                    name="fiftyamt" formControlName="fiftyamt" autocomplete="off" readonly
+                                    style="text-align: end;" (input)="onInputChange($event)">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="twenty" class="form-label custom-lable  mt-2 me-2 col-2">20</label>
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;">X</p>
+
+                                <input type="number" class="form-control custom-input " id="twenty" name="twenty"
+                                    formControlName="twenty" style="text-align: end;" (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'twenty','twentyamt')">
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;"> =</p>
+
+                                <input type="number" class="form-control custom-input ms-2" id="twentyamt"
+                                    name="twentyamt" formControlName="twentyamt" readonly style="text-align: end;"
+                                    (input)="onInputChange($event)">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="ten" class="form-label custom-lable mt-2 me-2 col-2">10 </label>
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;">X</p>
+
+                                <input type="number" class="form-control custom-input" id="ten" name="ten"
+                                    formControlName="ten" autocomplete="off" style="text-align: end;"
+                                    (input)="onInputChange($event)" (ngModelChange)="totalCalc($event,'ten','tenamt')">
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;"> =</p>
+
+                                <input type="number" class="form-control custom-input ms-2" id="tenamt" name="tenamt"
+                                    formControlName="tenamt" autocomplete="off" readonly style="text-align: end;"
+                                    (input)="onInputChange($event)">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="five" class="form-label custom-lable mt-2 me-2 col-2">5</label>
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;">X</p>
+
+                                <input type="number" class="form-control custom-input" id="five" name="five"
+                                    formControlName="five" autocomplete="off" style="text-align: end;"
+                                    (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'five','fiveamt')">
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;"> =</p>
+
+                                <input type="number" class="form-control custom-input ms-2" id="fiveamt" name="fiveamt"
+                                    formControlName="fiveamt" autocomplete="off" readonly style="text-align: end;"
+                                    (input)="onInputChange($event)">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="coins" class="form-label custom-lable  mt-2 me-2 col-2">Coins</label>
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;">X</p>
+
+                                <input type="number" class="form-control custom-input " id="coins" name="coins"
+                                    formControlName="coins" style="text-align: end;" (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'coins','coinsamt')">
+                                <p class="form-label custom-lable mt-2 me-2 col-1" style="text-align: center;"> =</p>
+
+                                <input type="number" class="form-control custom-input ms-2" id="coinsamt"
+                                    name="coinsamt" formControlName="coinsamt" readonly style="text-align: end;"
+                                    (input)="onInputChange($event)">
+                            </div>
+                        </div>
+                        <div class="ms-2
+                          col-12 mt-2">
+                            <div class="d-flex flex-row">
+                                <label for="card" class="form-label custom-lable mt-2 me-2 col-2">Card</label>
+                                <input type="number" class="form-control custom-input" id="card" name="card"
+                                    formControlName="card" autocomplete="off" style="text-align: end;"
+                                    (input)="onInputChange($event)"
+                                    (ngModelChange)="totalCalc($event,'card','cardamt')">
+                                <input type="number" class="form-control custom-input ms-2" id="cardamt" name="cardamt"
+                                    formControlName="cardamt" autocomplete="off" readonly style="text-align: end;"
+                                    (input)="onInputChange($event)">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="WholeSumBox">
+    <div class="container">
+        <div class="card rounded-0 border-top-0 sumbox">
+            <div class="card-body">
+                <div class="GroupSumBox">
+                    <div class="row">
+                        <div class="col-12 pb-3">
+                            <div class="leftSumBox">
+                                <form [formGroup]="denominationForm" class="row needs-validation">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-6">
+                                            <label for="CardNo" class="form-label custom-Text">Cash Amount</label>
+                                            <input type="number" class="form-control custom-input1" id="CardNo"
+                                                name="CardNo" autocomplete="off" readonly style="text-align: end;"
+                                                formControlName="cashtotamt">
+                                        </div>
+                                        <div class="col-lg-6 col-6">
+                                            <label for="CardAmount" class="form-label custom-Text">Card Amount</label>
+                                            <input type="number" class="form-control custom-input1" id="CardAmount"
+                                                name="CardAmount" autocomplete="off" readonly style="text-align: end;"
+                                                formControlName="cardtotamt">
+                                        </div>
+                                        <div class="col-lg-6 col-6">
+                                            <label for="totamt" class="form-label custom-Text">Total Amount</label>
+                                            <input type="number" class="form-control custom-input1" id="totamt"
+                                                name="totamt" autocomplete="off" readonly style="text-align: end;"
+                                                formControlName="totamt">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 mt-3">
+                            <div class="d-flex justify-content-end gap-2">
+                                <button class="btn btn-primary"
+                                    (click)="saveDenomination()">{{isSaved?'Update':'Save'}}</button>
+                                <button class="btn btn-danger" (click)="formClear()">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" [ngClass]="{'show d-block': isModalVisible, 'd-none': !isModalVisible}" id="myModal"
+    tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel"> Logout</h5>
+
+            </div>
+            <div class="modal-body">
+                <p>Are you sure want to exit?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="logout()">Yes</button>
+                <button type="button" class="btn btn-secondary" (click)="closeModal()">No</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,98 @@
+
+.itemList {
+    max-height: 400px;
+    overflow-y: scroll;
+  }
+
+  .inputWidth{
+    max-width: 50px;
+    text-align: end;
+  }
+
+
+ul{
+  list-style-type: none;
+}
+
+@media (max-width: 767px) { 
+    .itemList {
+      max-height: 200px;
+      overflow-y: scroll;
+    }
+  }
+
+  #button {
+    display: inline-block;
+    background-color: #FF9800;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    border-radius: 4px;
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    transition: background-color .3s, 
+      opacity .5s, visibility .5s;
+    opacity: 0;
+    z-index: 1000;
+  }
+
+  .bottom-fixed-button {
+    position: fixed;
+    bottom: 20px; /* Adjust this value to control the distance from the bottom */
+    left: 50%;
+    transform: translateX(-50%); /* Center the button horizontally */
+    /* Add any other styling you want for your button */
+    padding: 15px 30px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  .itemQty{
+    background-color: #e6caa3;
+  }
+
+  .denoImg{
+    max-width: 60px;
+    margin-left: -59px;
+  }
+  @media screen and (min-width:768px) {
+    .denoImg{
+      margin-left: 59px;
+    }
+  }
+  .menuButton{
+    min-width: 130px;
+    max-width: 135px;
+    background: #f19035f5;
+    border-radius: 10%;
+    border: none;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    font-size: 12px;
+  }
+ .itemButton{
+    min-width: 85px;
+    min-height: 32px;
+    max-width: 75px;
+    background: rgb(66 176 246);
+    text-wrap: wrap;
+    border-radius: 25%;
+    border: none;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    margin-bottom: 5px;
+    margin-right: 5px;
+ }
+
+
+  

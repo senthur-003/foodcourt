@@ -1,0 +1,48 @@
+<!-- <div class="container loginbox">
+    <div class="form-signin">
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+            <img class="mb-4" src="/public/assets/peacock-01.png" alt="" width="72">
+            <h1 class="h3 mb-3 fw-normal text-center">Testing</h1>
+            <input type="text" class="form-control mb-3 inputdesign" id="userlogname" name="userlogname" formControlName="userlogname"
+                placeholder="UregName">
+            <input type="text" class="form-control mb-3 inputdesign" id="userlogpassword" name="userlogpassword"
+            formControlName="userlogpassword" placeholder="Password">
+            <div class="checkbox mb-3 text-start">
+                <label>
+                    <input type="checkbox" class="form-check-input" value="remember-me"> Remember me
+                </label>
+            </div>
+            <button type="submit" class="btn btn-dark"style="margin-right:5px">Login</button>
+            <button type="button"class="btn btn-primary"(click)="register()">Register</button>
+        </form>
+    </div>
+</div> -->
+<div class="container loginbox">
+    <div class="form-signin">
+        <form [formGroup]="loginForm">
+            <div class="text-center">
+                <img class="mb-1 w-100 h-100" src="images/tcs_logo_png-removebg-preview.png" alt="">
+            </div>
+            <div class="text-center mb-3">
+                <img class="mb-1 w-50" src="images/FoodCoutGif.gif" alt="" width="72">
+            </div>
+            <select class="form-select mb-3 inputdesign" id="branchId" name="branchId"
+                style="font-size: 13px;color: #636060;" formControlName="branch" (change)="getShop()">
+                <option value="0">SELECT BRANCH</option>
+                <option [value]='item.branchCode' *ngFor="let item of branchList">{{item.branchName}}</option>
+            </select>
+            <select class="form-select mb-3 inputdesign" id="shopId" name="shopId" style="font-size: 13px;color: #636060;" formControlName="shop" (change)="setShop()" >
+                <option value="0">SELECT SHOP</option>
+                <option [value]='item.supplierCode' *ngFor="let item of supplierList">{{item.supplierName}}</option>
+            </select>
+            <input type="text" class="form-control mb-3 inputdesign" id="UserId" name="UserId" formControlName="UserId"
+                placeholder="User ID" autocomplete="off">
+            <input type="password" class="form-control mb-3 inputdesign" id="Password" name="Password"
+                formControlName="Password" placeholder="Password">
+            <div class="d-flex justify-content-end gap-2 mx-auto py-3 ">
+                <button class="btn btn-primary" (click)="login()" [disabled]="loginForm.invalid">Login</button>
+                <button class="btn btn-danger" (click)="clear()">Clear</button>
+            </div>
+        </form>
+    </div>
+</div>

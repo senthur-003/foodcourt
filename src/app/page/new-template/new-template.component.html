@@ -1,0 +1,546 @@
+<div class="container-fluid billBody" *ngIf="!isPrint">
+    <div #topscrollableContent></div>
+
+    <div class="d-md-none" *ngIf="showScrollToBottom && !isPrint">
+        <button class="btn btn-primary me-3" (click)="scrollToBottom('scrollableContent')"
+            style="position: fixed; bottom: 4px; right: -14px; z-index: 1000;"><i class="fa fa-angle-down"></i></button>
+    </div>
+
+    <div class="d-md-none" *ngIf="!showScrollToBottom && !isPrint">
+        <button class="btn btn-primary me-3" (click)="scrollToTop('topscrollableContent')"
+            style="position: fixed; bottom: 4px; right: -14px; z-index: 1000;"><i class="fa fa-angle-up"></i></button>
+    </div>
+
+    <div class="row topBar d-flex flex-row justify-content-between">
+        <div class="col-1">
+            <img src="images/logo-light.png" alt="logout" class="logo">
+        </div>
+        <div class="col-5 col-md-8 PageTitle ">
+            <!-- <h3> Food Court Billing</h3> -->
+            <h4> {{supName}} - Billing</h4>
+        </div>
+        <div class="col-6 col-md-3 d-flex flex-row justify-content-between topRight">
+            <!-- <button class="btn btn-primary" (click)="saveBill()" [disabled]="recivedAmount == null || recivedAmount < totalAmount">Save</button> -->
+            <button class="btn btn-primary" (click)="openModal('cash')" [disabled]="totalAmount<=0">Save</button>
+            <button type="clear" class="btn btn-primary" (click)=" resetBillForm()"><i
+                    class="fa fa-refresh"></i></button>
+            <img src="images/cash.png" alt="Denomination" class="logo1" (click)="denomination()">
+            <img src="images/printer.png" alt="invoice" class="logo1" (click)="openModal('invoice')">
+            <img src="images/logout.png" alt="logout" class="logo1" (click)="openModal('logout')">
+        </div>
+
+    </div>
+    <div class="row itemQty d-md-none">
+        <p style="margin-top: 12px;">
+            <span style="float: left;">Items - {{billingItems.length}} </span><span style="float: right;">Amount - ₹
+                {{totalAmount|
+                number : '1.2-2' }}</span>
+        </p>
+    </div>
+    <div class="row ">
+        <div class="col-12 d-block d-md-none mt-1 mb-1">
+            <input type="text" class="form-control" placeholder="Search" [(ngModel)]="searchTerm"
+                aria-label="Input group example" aria-describedby="basic-addon1" (ngModelChange)="searchItem()">
+        </div>
+        <div class="col-12 col-md-2">
+            <!-- <div> -->
+            <!-- <span style=" font-size: larger;color: #022452;color: white;">Category</span> -->
+            <input type="text" class="form-control " placeholder="Category Details" aria-label="Input group example"
+                aria-describedby="basic-addon1" readonly [(ngModel)]="categoryLable" style="text-align: center;">
+            <!-- </div> -->
+        </div>
+
+        <div class="col-6 d-flex d-none d-md-block" style="padding: 0px;">
+            <div class="col-12">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="form-control" placeholder="Search" [(ngModel)]="searchTerm"
+                    aria-label="Input group example" aria-describedby="basic-addon1" (ngModelChange)="searchItem()">
+            </div>
+
+        </div>
+        <div class="col-4 billItem d-none d-md-block">
+            <input type="text" class="form-control" placeholder="Item Details" aria-label="Input group example"
+                aria-describedby="basic-addon1" readonly [(ngModel)]="itemDetailsLable" style="text-align: center;">
+        </div>
+    </div>
+    <div class="row mt-1">
+        <div
+            class="col-12 col-md-2 d-flex flex-md-column flex-row flex-wrap flex-md-nowrap justify-content-md-between overflo1 ">
+            <!-- <span style="text-align: center; background: #bbaaaa;">Product Category</span> -->
+            <button class="menuButton " *ngFor="let item of productItems"
+                (click)="getProdItems(item.productGroupCode,item.productGroupName)">{{capitalizeFirstLetter(item.productGroupName)}}</button>
+        </div>
+        <div class="col-12 col-md-6 productItem overflo1 ">
+            <div class="col-lg-12">
+                <div class="row">
+                    <span style="color:#3f5bf8;font-weight:bold;"> {{selectedCategory}}</span>
+                </div>
+                <div class="row">
+                    <div class="col-3" *ngFor="let item of OrderItems">
+                        <div class="productItemList d-grid gap-2 d-md-flex mt-2 d-flex flex-row justify-content-evenly">
+                            <button type="button"
+                                style="width: 100%;height: 65px;overflow: hidden;padding: 0px;font-weight: bold;font-size: smaller;"
+                                class="btn btn-outline-primary itemButton"
+                                (click)="seletedItem(item)">{{item.productName}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class=" d-block d-md-none">
+                <input type="text" class="form-control mt-2 mb-2" placeholder="Item Details"
+                    aria-label="Input group example" aria-describedby="basic-addon1" readonly
+                    [(ngModel)]="itemDetailsLable" style="text-align: center;">
+
+            </div>
+            <div class="col-12 itemDetails overflo" style="padding: 0px;height: 83%; margin-bottom: 5px;">
+                <table class=" " style="text-align: center; font-size: 10px; margin-top: 10px;  ">
+
+                    <thead>
+
+                        <tr>
+                            <!-- <th style="margin-right: 2px; width: 10%;">Edit</th> -->
+                            <th style="margin-right: 2px; width: 40%;text-align: left;">Product Name</th>
+                            <th style="margin-right: 2px; width: 20%;text-align: right;">Rate</th>
+                            <th style="margin-right: 2px; width: 15%;">Qty</th>
+                            <th style="margin-right: 2px; width: 15%;text-align: right;">Amount</th>
+                            <th style="margin-right: 2px; width: 10%;">Aciton</th>
+                        </tr>
+                    </thead>
+                    <tbody class="itemList mt-5">
+                        <tr *ngFor="let item of billingItems;let i=index" class="bodyy">
+                            <!-- <td data-label="S.No">{{i+1}}</td> -->
+                            <!-- <td class="align-middle">
+                                <span (click)="modifyItems(item.id)" *ngIf="item.isEdit"><i
+                                        class="fa fa-check text-success action"></i></span>
+                                <span (click)="editProduct(item.quantity,item.id)" *ngIf="!item.isEdit"><i
+                                        class="fa fa-edit text-success action"></i></span>
+                            </td> -->
+                            <td data-label="Product Name" style="text-align: left;padding-left: 5px;">
+                                {{(item.name).substring(0, 12)}}</td>
+                            <td data-label="Rate" style="text-align: right;"> {{item.rate| number : '1.2-2' }}</td>
+                            <td *ngIf="!item.isEdit " data-label="Qty" (click)="editProduct(item.quantity,item.id)">
+                                {{item.quantity}}</td>
+                            <td *ngIf="item.isEdit " data-label="Qty" class="d-flex justify-content-center gap-2">
+                                <input type="text" id="newquantity" class="inputWidth"
+                                    style="max-width: 25px;text-align: right;" aria-describedby="newquantity"
+                                    [(ngModel)]="newQuantity" inputmode="numeric" (input)="onInputChange($event)"
+                                    autocomplete="off" (focusout)="modifyItems(item.id)" />
+                            </td>
+                            <td data-label="Amount" style="text-align: right;"> {{item.total| number : '1.2-2' }}</td>
+                            <td class="d-flex flex-column" style="border: 0px solid;">
+
+                                <span (click)="deleteBillItem(item.id, item.quantity)"
+                                    style="margin-top: 9px;text-align: center;"><i
+                                        class="fa fa-trash text-danger action"></i></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-12 itemDetails" style="padding: 0px;">
+                <table class=" " style="text-align: center; font-size: 17px; margin-top: 10px;  ">
+
+                    <tbody class="itemList mt-5">
+                        <tr style="border: 2px solid black;">
+                            <td style="border: 2px solid black;">TOT-QTY : {{totalQty}}</td>
+                            <td style="border-right: 2px solid black;">TOTAL : {{(totalAmount)| number : '1.2-2'}}</td>
+                        </tr>
+                        <tr style="border: 2px solid black;">
+                            <td style="border-right: 2px solid black;">Discount : {{discount}}</td>
+                            <td>Tax : {{(totalcgst +totalsgst)| number : '1.2-2'}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+            <div class="col-12 pay" style="text-align: right;">
+                <div class="row">
+                    <div class="col-7" style="text-align: right;font-size: 25px;">
+                        <p> Pay : </p>
+                    </div>
+                    <div class="col-5" style="text-align: left;font-size:  25px;">
+                        <p> {{((totalAmount)| number : '1.2-2')}} </p>
+                    </div>
+                </div>
+                <!-- <div class="row">
+                    <div class="col-12" style="text-align: center;font-size: 15px;">
+                        <p> {{totAmtInWords }} </p>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" [ngClass]="{'show d-block': isLogoutModalVisible, 'd-none': !isLogoutModalVisible}"
+    id="myLogoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Logout</h5>
+
+            </div>
+            <div class="modal-body">
+                <p>Are you sure want to exit?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="logout()">Yes</button>
+                <button type="button" class="btn btn-secondary" (click)="closeModal('logout')">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" [ngClass]="{'show d-block': isInvoiceModalVisible, 'd-none': !isInvoiceModalVisible}"
+    id="myInvoiceModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"
+    data-bs-backdrop="true" data-bs-keyboard="true" style="background-color: rgba(0, 0, 0, 0.39);">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" data-bs-backdrop="false">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Invoice Print</h5>
+            </div>
+            <div class="modal-body">
+                <p>Enter the bill no you want to print Invoice Bill</p>
+                <input type="text" class="form-control custom-input" id="product" name="product" autocomplete="off"
+                    [(ngModel)]="invoiceBillNo" >
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="printInvoice()">Print</button>
+                <button type="button" class="btn btn-secondary" (click)="closeModal('invoice')">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" [ngClass]="{'show d-block': isSaveBill, 'd-none': !isSaveBill}" id="saveBillModal" tabindex="-1"
+    role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="true" data-bs-keyboard="true"
+    style="background-color: rgba(0, 0, 0, 0.39);">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content" data-bs-backdrop="false">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Amount Details</h5>
+            </div>
+            <div class="modal-body">
+                <p>Enter Recived Cash </p>
+                <input type="number" class="form-control custom-input" id="product" name="product" autocomplete="off"
+                    [(ngModel)]="recivedAmount" (input)="onInputChange($event)" (ngModelChange)="balanceCalc()">
+                <p>Balance Cash </p>
+                <input type="number" class="form-control custom-input" id="product" name="product" autocomplete="off"
+                    [(ngModel)]="balanceAmount" readonly>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="saveBill()"
+                    [disabled]="recivedAmount == null || recivedAmount < totalAmount">Save</button>
+                <button type="button" class="btn btn-secondary" (click)="closeModal('cash')">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div #scrollableContent> </div>
+
+
+<div id="PrintContent" style="background-color: #fff;padding-right: 5px;padding-left: 5px;"
+    *ngIf="isPrint && type=='bill'">
+    <div class="print">
+        <div style="width: 100%;text-align: center; ">
+            <img src="images/dining.png" style="max-width: 55px;max-height: 50px;">
+        </div>
+
+        <div style="text-align:center;">{{supName}}</div>
+        <div style="text-align:center;">{{branchName}}</div>
+        <div style="text-align:center;" *ngIf="shopGST!=null">GST No.：{{shopGST}}</div>
+        <div style="text-align:center;">Take Away</div>
+        <div style="width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+
+        <div style="text-align:left;width: 100%;">
+            RECEIPT: {{this.finalBillData.billno}}
+        </div>
+
+        <div style="text-align:left; width: 100%;font-size: 10px;">
+            <span style="width: 40%;">Date: {{(finalBillData.billdate | date:'dd-MM-yyyy')}}</span> <span
+                style="float: right; text-align: right;width: 40%;">Time:
+                {{finalBillData.billdate | date:'h:mm a'}}</span>
+        </div>
+
+        <div style="position: relative; width: 100%;overflow: auto;">
+            <span style="float: left; width: 50%;">Item(s)</span> <span
+                style="position: absolute; right: 30%;width: 20px!important;text-align: center;">Qty</span>
+            <span style="float: right;text-align: right; width: 50%;">Amount</span>
+        </div>
+        <div style="width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+
+
+        <div class="print">
+            <div *ngFor="let item of finalBillData.billdetails;let i = index;">
+                <div style="position: relative; width: 100%;overflow: hidden;margin-top:2px;">
+                    <span style="float: left; width: 50%;overflow: hidden;">
+                        {{this.finalBillData.billdetails[i].productname.length >
+                        12?(this.finalBillData.billdetails[i].productname).substring(0,12)+
+                        '...':this.finalBillData.billdetails[i].productname}}</span> <span
+                        style="position: absolute; right: 30%;width: 20px!important;text-align: center;">{{this.finalBillData.billdetails[i].qty}}</span>
+                    <span style="float: right;text-align: right; width: 50%;">
+                        {{(this.finalBillData.billdetails[i].amount)| number : '1.2-2'}}</span>
+                </div>
+
+            </div>
+        </div>
+        <div style="width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+
+        <div style="width: 100%;">
+            <span style="width: 60%;">Sub-Total</span> <span
+                style="float: right; text-align: right;width: 40%;">{{(totalAmount-totalsgst)| number : '1.2-2'}}</span>
+        </div>
+
+
+        <div style="width: 100%;">
+            <span style="width: 50%;">SGST </span> <span
+                style="float: right; text-align: right;width: 50%;">{{(totalsgst/2)| number : '1.2-2'}}</span>
+        </div>
+        <div style="width: 100%;">
+            <span style="width: 50%;">CGST </span> <span
+                style="float: right; text-align: right;width: 50%;">{{(totalsgst/2)| number : '1.2-2'}}</span>
+        </div>
+
+        <div style="width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+        <div style="width: 100%;">
+            <span style="width: 50%;">Grand Total </span> <span
+                style="float: right; text-align: right;width: 50%;">{{(totalAmount)| number : '1.2-2'}}</span>
+        </div>
+        <div style="width: 100%;">
+            <span style="float: right; text-align: right;width: 95%;font-size: 10px;">Rupees ( {{totAmtInWords }}
+                )</span>
+        </div>
+        <!-- <div style="width: 100%;">
+            <span style="width: 50%;">Card (UnlonPay)</span> <span
+                        <p>  </p>
+                style="float: right; text-align: right;width: 50%;">S$77.90</span>
+        </div> -->
+        <div style="width: 100%;text-align: center; margin-top:20px;">
+            No cancellation on orders
+        </div>
+        <div style="width: 100%;text-align: center; margin-top:5px;">
+            Hope your Enjoyed the food..
+        </div>
+        <div style="padding-top:20px;width: 100%;text-align: center;padding-bottom: 20px;">
+            Thank you visit again !
+        </div>
+
+        <!-- <div style="padding-top:10px;width: 100%;text-align: center;padding-bottom: 50px;">
+            Please scan the OR code and fill-in our feedback form
+        </div> -->
+    </div>
+    <!-- <div style=" margin-top: 10px;font-size: 28px;" *ngFor="let item of finalBillData.billdetails">
+
+        <table
+            style="border: 1px solid black; text-align: center; margin-left: auto; margin-right: auto; font-weight: 700; font-size: 26px;">
+            <colgroup>
+                <col style="width: 30%;">
+                <col style="width: 20%;">
+                <col style="width: 30%;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td style="font-size: 26px;" colspan="3">
+                        <h4 style="text-align: center; font-weight: 500; margin-top: 15px;">Token</h4>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-size: 60px;" colspan="3">
+                        <h4 style="text-align: center;background: #c2c0c0; font-weight: 500;">{{item.shopname}}</h4>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 50%;font-family:sans-serif;">BillNo : {{finalBillData.billno}}</td>
+                    <td style="font-size: 20px;font-family:sans-serif;" colspan="2">
+                        {{(finalBillData.billdate).replace('T','--').substring(0, 17)}}</td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Product</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Qty</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Amount</th>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;font-size: 20px;">{{
+                        item.productname.length > 10 ?
+                        item.productname.substring(0, 10) + '...' : item.productname }}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;font-size: 20px;">{{item.qty}}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;font-size: 20px;">{{item .amount | number
+                        : '1.2-2'}}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div
+            style="display: flex;flex-direction: row; justify-content:center;border-top: 1px double #000; border-bottom : 1px double #000; margin-top: 10px;text-align: center; margin-bottom: 10px;">
+            <p style="margin: 10px;font-size: 26px;font-weight: 500;">Thank you visit again</p>
+        </div>
+        <br>
+    </div>
+    <br>
+    <div style="text-align: center;margin-bottom: 50px;">
+        <hr>
+    </div>
+    <div style="text-align: center;margin-top: 50px;">
+
+    </div> -->
+</div>
+
+
+<div id="PrintContent" style="background-color: #fff;padding-right: 5px;padding-left: 5px;"
+    *ngIf="isPrint && type=='invoice'">
+    <div class="print">
+        <div style="width: 100%;text-align: center; ">
+            <img src="images/dining.png" style="max-width: 55px;max-height: 50px;">
+        </div>
+
+        <div style="text-align:center; margin-top:10px;">{{finalBillData.billdetails[0].shopname}}</div>
+        <div style="text-align:center;  margin-top:5px;">TNAGAR</div>
+        <div style="text-align:center;  margin-top:5px;">GST No.：20-0501519-R</div>
+        <div style="text-align:center;  margin-top:5px;">Invoice</div>
+        <div style="padding-top:10px;width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+
+
+        <div style="text-align:left; margin-top:10px;width: 100%;">
+            RECEIPT: {{this.finalBillData.billno}}
+        </div>
+
+        <div style="text-align:left; width: 100%;font-size: 14px;">
+            <span style="width: 40%;">Date: {{(finalBillData.billdate | date:'dd-MM-yyyy')}}</span> <span
+                style="float: right; text-align: right;width: 40%;">Time:
+                {{finalBillData.billdate | date:'HH:mm'}}</span>
+        </div>
+
+        <div style="position: relative; padding-top:5px;width: 100%;overflow: auto;">
+            <span style="float: left; width: 50%;">Item(s)</span> <span
+                style="position: absolute; right: 30%;width: 20px!important;text-align: center;">Qty</span>
+            <span style="float: right;text-align: right; width: 50%;">Amount</span>
+        </div>
+        <div style="padding-top:5px;width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+
+
+        <div class="print">
+            <div *ngFor="let item of finalBillData.billdetails[0].items;let i = index;">
+                <div style="position: relative; padding-top:5px;width: 100%;overflow: auto;margin-top:2px;">
+                    <span style="float: left; width: 50%;overflow: hidden;">
+                        {{item.productname}}</span> <span
+                        style="position: absolute; right: 30%;width: 20px!important;text-align: center;">{{item.qty}}</span>
+                    <span style="float: right;text-align: right; width: 50%;">
+                        {{item.amount | number : '1.2-2'}}</span>
+                </div>
+
+            </div>
+        </div>
+        <div style="padding-top:5px;width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+
+        <div style="padding-top:5px;width: 100%;">
+            <span style="width: 60%;">Sub-total</span> <span
+                style="float: right; text-align: right;width: 40%;">{{(finalBillData.billdetails[0].amount-(finalBillData.billdetails[0].amount*.05))|
+                number : '1.2-2'}}</span>
+        </div>
+
+
+        <div style="padding-top:5px;width: 100%;">
+            <span style="width: 50%;">GST </span> <span
+                style="float: right; text-align: right;width: 50%;">{{(finalBillData.billdetails[0].amount*.05)| number
+                : '1.2-2'}}</span>
+        </div>
+
+        <div style="padding-top:5px;width: 100%;border-bottom: 1px dashed #333333;height: 5px!important;"></div>
+        <div style="padding-top:5px;width: 100%;">
+            <span style="width: 50%;">Grand total </span> <span
+                style="float: right; text-align: right;width: 50%;">{{(finalBillData.billdetails[0].amount)| number :
+                '1.2-2'}}</span>
+        </div>
+        <!-- <div style="padding-top:10px;width: 100%;">
+            <span style="width: 50%;">Card (UnlonPay)</span> <span
+                style="float: right; text-align: right;width: 50%;">S$77.90</span>
+        </div> -->
+        <div style="width: 100%;text-align: center; margin-top:5px;">
+            This is an invoice copy - not for purchase
+        </div>
+        <div style="width: 100%;text-align: center; margin-top:5px;">
+            Hope your Enjoyed the food..
+        </div>
+        <div style="padding-top:20px;width: 100%;text-align: center;">
+            Thank you visit again !
+        </div>
+
+        <!-- <div style="padding-top:10px;width: 100%;text-align: center;padding-bottom: 50px;">
+            Please scan the OR code and fill-in our feedback form
+        </div> -->
+    </div>
+    <!-- <div style="text-align: center; padding-top: 20px;">
+        <img src="images/peacock-01.png" style="max-height: 65px; ">
+    </div>
+    <h4 style="text-align: center;">The Chennai Silks</h4>
+    <h5 id="invoiceLabel" style="text-align: center;">Invoice Print</h5> -->
+
+    <!-- <div class="d-flex flex-row justify-content-between">
+        <h4 style="text-align: center;font-size: 22px;">BillNo : {{finalBillData.billno}}</h4>
+        <h4 style="text-align: center;font-size: 22px;">{{(finalBillData.billdate).replace('T','--').substring(0, 17)}}
+        </h4>
+    </div> -->
+
+    <!-- <div *ngFor="let item of finalBillData.billdetails" class="mb-1">
+        <table
+            style="border: 1px solid black; text-align: center; margin-left: auto; margin-right: auto; font-weight: 500; font-size: 26px;min-width: 360px;">
+            <colgroup>
+                <col style="width: 55%;">
+                <col style="width: 15%;">
+                <col style="width: 30%;">
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">{{item.shopname}}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">Items:{{item.items.length}}</td>
+                </tr>
+                <tr style="background-color: #d3d1cd">
+                    <th style="border: 1px solid black; font-family:sans-serif;">Particulars</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Qty</th>
+                    <th style="border: 1px solid black; font-family:sans-serif;">Amt</th>
+                </tr>
+                <tr *ngFor="let prodItem of item.items">
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{ prodItem.productname.length > 11 ?
+                        prodItem.productname.substring(0, 10) + '...' : prodItem.productname }}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{prodItem.qty}}</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{prodItem .amount| number : '1.2-2'}}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">Tax</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{item.taxamount| number : '1.2-2'}}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">RoundOff</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">0.00</td>
+                </tr>
+                <tr style="background-color: #d3d1cd">
+                    <td style="border: 1px solid black; font-family:sans-serif;" colspan="2">BillAmount</td>
+                    <td style="border: 1px solid black; font-family:sans-serif;">{{item.amount| number : '1.2-2'}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <br>
+       
+    </div> -->
+    <!-- <div class="d-flex flex-row justify-content-between mt-2 mb-2">
+        <h4 style="text-align: center;font-size: 20px; font-weight: 500;">Total Qty : {{finalBillData.qty}}</h4>
+        <h4 style="text-align: center;font-size: 20px;font-weight: 500;">Grand Total : {{finalBillData.amount| number :
+            '1.2-2'}}</h4>
+    </div> -->
+    <!-- <div
+        style="display: flex;flex-direction: row; justify-content:center;border-top: 1px double #000; border-bottom : 1px double #000;text-align: center; margin-bottom: 90px;">
+        <p style="margin: 10px;font-size: 18px;font-weight: 500;">Thank you visit again</p>
+    </div> -->
+    <!-- <div style="text-align: center;margin-bottom: 50px;">
+        <hr>
+    </div> -->
+
+    <!-- <div style="text-align: center;margin-top: 50px;">
+
+    </div> -->
+</div>

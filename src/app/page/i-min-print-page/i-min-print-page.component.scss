@@ -1,0 +1,202 @@
+
+
+.billBody {
+    background: #1d508f;
+    height: 100vh;
+    color: white;
+    font-family: 'Agenda One Semi Bold';
+
+}
+
+.overflo {
+    max-height: 60vh;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+}
+
+.overflo::-webkit-scrollbar {
+    width: 0 !important;
+    display: none;
+}
+
+.overflo1 {
+    max-height: 75vh;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+}
+
+.overflo1::-webkit-scrollbar {
+    width: 0 !important;
+    display: none;
+}
+
+.topBar {
+    min-height: 40px;
+    align-content: center;
+}
+
+.logo {
+    max-height: 65px;
+    max-width: 65px;
+}
+
+.logo1 {
+    max-height: 25px;
+    max-width: 25px;
+}
+
+.topRight {
+    align-items: center;
+}
+
+.PageTitle {
+    // align-content: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 576px) {
+
+    /* Bootstrap's default 'md' breakpoint */
+    .PageTitle {
+        margin-right: -45px;
+        /* Example: 20px top/bottom, 0 left/right */
+    }
+}
+
+.menuButton {
+    background-color: #022452;
+    color: #ffffff;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    overflow: hidden;
+    font-size: 17px;
+    min-height: 35px;
+    text-transform: capitalize;
+    //    display:inline-block
+}
+
+.itemButton {
+    font-size: 10px;
+}
+
+.productItem {
+    background-color: #ffffff;
+}
+
+.productItemList {
+    background-color: #ffffff;
+}
+
+
+
+
+// .menuButton::first-letter {
+//     text-transform: uppercase;
+//   }
+// button {text-transform:capitalize;}
+
+.itemDetails {
+    background: #fdfcfc;
+    color: #000;
+    // margin-left: 5px;
+    // width: 32%;
+}
+
+
+th {
+    // border-top: 1px solid black;
+    // border-bottom: 1px solid black;
+    // border-left: 1px solid black;
+    // border-right: 1px solid black;
+    width: 100%;
+    padding: 5px;
+    color: #022452;
+    text-wrap: nowrap;
+    border-bottom: 2px solid #022452;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+td {
+    margin-bottom: 10px;
+}
+
+table {
+
+    width: 100%;
+    padding: 5px;
+    color: #022452;
+    text-wrap: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+// tr {
+//     margin-bottom: 10px;
+//     height: 50px;
+// }
+
+.header {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bodyy {
+    border-bottom: 2px solid rgb(185, 184, 184);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+
+}
+
+.billItem {
+    padding: 0px;
+    margin-left: 12px;
+    width: 32%;
+}
+
+.itemQty {
+    background-color: #1d508f;
+}
+
+.pay {
+    color: #000;
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1200px) {
+    .billItem {
+        width: 30%;
+    }
+}
+
+@media only screen and (min-device-width: 768px) {
+    .pay {
+        color: #ffffff;
+    }
+}
+
+// .print{font-size: 16px!important;font-family: 'OCR-Reg';background-color: #F5F5F5;color: #333333;font-weight: 500;}
+// .print{font-size: 16px!important;font-family: 'soomchsans';background-color: #F5F5F5;color: #333333;font-weight: 500;}
+// .print{font-size: 16px!important;font-family: 'helvetica';background-color: #F5F5F5;color: #333333;font-weight: 500;}
+// .print{font-size: 16px!important;font-family: 'segoe-ui';background-color: #F5F5F5;color: #333333;font-weight: 500;}
+// .print{font-size: 16px!important;font-family: 'sans-serif';background-color: #F5F5F5;color: #333333;font-weight: 500;}
+// .print{font-size: 16px!important;font-family: 'Calibri';background-color: #F5F5F5;color: #333333;font-weight: 500;}
+.print {
+    font-size: 26px !important;
+    font-family: 'Nimbus';
+    background-color: #F5F5F5;
+    color: #333333;
+    font-weight: 500;
+}
+
+
+#PrintContent {
+    margin: 0 auto;
+    line-height: 18px;
+    overflow: auto;
+    background-color: #FFFFFF;
+}

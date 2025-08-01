@@ -1,0 +1,69 @@
+.inputWidth{
+    max-width: 50px;
+    text-align: end;
+  }
+
+.ribbonHead{
+    background-color: rgb(255, 255, 255);
+    text-align: right;
+    padding: 15px;
+    height: 50px;
+    background: #7e9962;
+    // clip-path: polygon(100% 0, 95% 50%, 100% 100%, 0% 100%, 5% 50%, 0% 0%);
+    font-family: "font_condensed";
+    text-transform: uppercase;
+    color: #dddeda;
+    letter-spacing: 0.18em;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    // max-width: 600px;
+}
+
+.ribbonHead1{
+    background-color: rgb(255, 255, 255);
+    text-align: right;
+    padding: 15px;
+    height: 50px;
+    background: #627199;
+    // clip-path: polygon(100% 0, 95% 50%, 100% 100%, 0% 100%, 5% 50%, 0% 0%);
+    font-family: "font_condensed";
+    text-transform: uppercase;
+    color: #dddeda;
+    letter-spacing: 0.18em;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.ribbonHead2{
+    background-color: rgb(255, 255, 255);
+    text-align: right;
+    padding: 15px;
+    height: 50px;
+    background: #996296;
+    clip-path: polygon(100% 0, 95% 50%, 100% 100%, 0% 100%, 5% 50%, 0% 0%);
+    font-family: "font_condensed";
+    text-transform: uppercase;
+    color: #dddeda;
+    letter-spacing: 0.18em;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+   
+}
+
+
+ul{
+    list-style-type: none;
+  }
+
+.billDetails{
+    background: #faf9f8;
+}
+ 

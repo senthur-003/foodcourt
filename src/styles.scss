@@ -1,0 +1,461 @@
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../public/fonts/OpenSans-VariableFont_wdth\,wght.ttf') format('truetype');
+  // unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+
+/* styles.scss or styles.css */
+
+@font-face {
+  font-family: 'OCR-Reg'; /* Choose a descriptive name for your font */
+  src: url('../public/fonts/OCR-B-10-BT-Regular.ttf') format('truetype'); /* Path to your .ttf file */
+  font-weight: normal; /* Adjust if your font has different weights */
+  font-style: normal;  /* Adjust if your font has italic styles */
+  font-display: swap;  /* Recommended for better user experience (loads font while displaying fallback) */
+}
+
+@font-face {
+  font-family: "soomchsans";
+  src: url('../public/fonts/SmoochSans-VariableFont_wght.ttf') format('truetype');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Nimbus";
+  src: url('../public/fonts/Nimbus Mono L Bold.ttf') format('truetype');
+}
+
+
+@font-face {
+  font-family: 'helvetica';
+  src: url('../public/fonts/Helvetica-Bold.ttf');
+}
+
+@font-face {
+  font-family: 'segoe-ui';
+  src: url('../public/fonts/Segoe-UI-Light.ttf');
+}
+html body {
+  background-color: #f3f3f3;
+  font-family: "Poppins", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  box-sizing: border-box;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+.loginbox {
+  display: flex;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  height: 100vh;
+}
+
+.form-signin {
+  width: 100%;
+  max-width: 330px;
+  padding: 15px;
+  margin: auto;
+  background-color: white;
+}
+
+.inputdesign:focus::placeholder {
+  transition: 0.5s;
+  transform: translateX(-19.1rem);
+}
+
+
+::placeholder {
+  font-size: 13px;
+}
+
+.topcontent {
+  background-color: #ff9600;
+  color: white;
+  padding: 5px 5px;
+  width: 100%;
+}
+
+.topcontent1 {
+  background-color: #1d508f;
+  color: white;
+  padding: 5px 5px;
+  width: 100%;
+}
+
+.topcontent h4 {
+  margin: 0;
+}
+
+// .topcontent img {
+//   max-width: 25px;
+//   text-align: center;
+// }
+.topcontent1 img {
+  max-width: 35px;
+  display: block;
+  margin-left: -15px;   
+  margin-right: 25px; 
+}
+
+.topcontent img {
+  max-width: 35px;
+  display: block;
+  margin-left: -15px;  
+  margin-right: auto; 
+}
+.dataEntryBox {
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 81px;
+}
+
+.dataEntryBoxCash {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.FormBox {
+  margin-top: 20px;
+  margin-bottom: 5px;
+  background-color: white;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .08);
+}
+
+.custom-lable {
+  color: #464f66;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.custom-input {
+  border: 2px solid #c9cacc !important;
+  background-color: white !important;
+  color: #464f66 !important;
+  font-size: 14px !important;
+}
+
+.data-Grid-Box {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.grid-Table {
+  margin-top: 5px;
+  background-color: white;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .08);
+}
+
+.table th {
+  color: #40444b !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table td {
+  color: #5a5e64 !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.table tr td,
+.table tr th {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.table tr td:last-child,
+.table tr th:last-child {
+  text-align: right;
+}
+
+.action {
+  cursor: pointer;
+  font-size: 19px !important;
+  font-weight: 400;
+}
+
+.WholeSumBox {
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-bottom: 15px;
+}
+
+.custom-input1 {
+  border: 2px solid #c9cacc !important;
+  background-color: white !important;
+  color: #464f66 !important;
+  font-size: 14px !important;
+}
+
+.custom-input2 {
+  border: 2px solid #c9cacc !important;
+  background-color: white !important;
+  color: #464f66 !important;
+  font-size: 14px !important;
+  max-height: 25px;
+  max-width: 60px;
+}
+
+.GroupSumBox {
+  margin-bottom: 5px;
+  background-color: white;
+}
+
+.sumbox {
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .08);
+}
+
+.sumTextStrong {
+  font-weight: 500;
+  color: rgb(74, 35, 250);
+}
+
+.amt {
+  color: green;
+}
+
+.custom-Text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.billing-box .card {
+  background-color: #f5f6fa;
+  border: 1px solid rgb(219, 220, 223) !important;
+}
+
+.billing-box .card-body p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.custom-Text {
+  display: flex;
+  justify-content: flex-start;
+  /* Align to the left */
+  flex-grow: 1;
+}
+
+.amount {
+  text-align: right;
+  /* Right-align the values */
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.scroll td:first-of-type {
+  left: 0;
+  border-left: none;
+  background: white !important;
+  color: #111111 !important;
+  font-weight: bold;
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1200px) and (orientation:landscape) {
+  .responsive thead {
+    visibility: hidden;
+    height: 0;
+    position: absolute;
+  }
+
+  .responsive tr {
+    display: block;
+    margin-bottom: .625em;
+  }
+
+  .responsive td {
+    border: 1px solid #eee;
+    border-bottom: none;
+    display: block;
+    font-size: .8em;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .responsive td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .responsive td:last-child {
+    border-bottom: 1px solid #eee;
+  }
+
+}
+
+@media only screen and (max-width : 1194px) and (orientation:landscape) {
+  .responsive thead {
+    visibility: hidden;
+    height: 0;
+    position: absolute;
+  }
+
+  .responsive tr {
+    display: block;
+    margin-bottom: .625em;
+  }
+
+  .responsive td {
+    border: 1px solid #eee;
+    border-bottom: none;
+    display: block;
+    font-size: .8em;
+    text-align: right;
+  }
+
+  .responsive td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .responsive td:last-child {
+    border-bottom: 1px solid #eee;
+  }
+
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 10224px) and (orientation:portrait) {
+  .responsive thead {
+    visibility: hidden;
+    height: 0;
+    position: absolute;
+  }
+
+  .responsive tfoot {
+    visibility: hidden;
+    height: 0;
+    position: absolute;
+  }
+
+  .responsive tr {
+    display: block;
+    margin-bottom: .625em;
+  }
+
+  .responsive td {
+    border: 1px solid #eee;
+    border-bottom: none;
+    display: block;
+    font-size: .8em;
+    text-align: right;
+  }
+
+  .responsive td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .responsive td:last-child {
+    border-bottom: 1px solid #eee;
+  }
+
+}
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 10224px) and (orientation:portrait) {
+  .responsive thead {
+    visibility: hidden;
+    height: 0;
+    position: absolute;
+  }
+
+  .responsive tfoot {
+    visibility: hidden;
+    height: 0;
+    position: absolute;
+  }
+
+  .responsive tr {
+    display: block;
+    margin-bottom: .625em;
+  }
+
+  .responsive td {
+    border: 1px solid #eee;
+    border-bottom: none;
+    display: block;
+    font-size: .8em;
+    text-align: right;
+  }
+
+  .responsive td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .responsive td:last-child {
+    border-bottom: 1px solid #eee;
+  }
+
+  .scroll td:first-of-type {
+    left: 0;
+    border-left: none;
+    background: #07667e !important;
+    color: #ece1e1 !important;
+    font-weight: bold;
+  }
+}
+
+.tablen {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+  border-radius: 6px;
+}
+
+.tablen1 {
+  /* width: 100%; */
+  overflow-y: auto;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+  border-radius: 6px;
+}
+
+.scroll thead tr th,
+.scroll tr th {
+  background: #404e67 none repeat scroll 0 0;
+  font-size: 14px;
+  color: white;
+  text-align: center;
+}
+
+.tablen td {
+  padding: 7px 10px;
+  border: 1px solid #dadada;
+}
+
+.columnameleft {
+  text-align: left
+}
+
+.scroll td:first-of-type {
+  left: 0;
+  border-left: none;
+  background: #07667e !important;
+  color: #ece1e1 !important;
+  font-weight: bold;
+}
+
+.scroll td:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  height: 100%;
+  width: 1px;
+}
